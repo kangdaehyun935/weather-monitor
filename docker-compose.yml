@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  weather-server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - REFRESH_INTERVAL=300000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  weather-client:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./client:/usr/share/nginx/html:ro
+    depends_on:
+      - weather-server
+    restart: unless-stopped
+
+networks:
+  default:
+    name: weather-monitor-network

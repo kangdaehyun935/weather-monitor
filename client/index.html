@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌤️ Weather Monitor Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Alert Banner -->
+  <div id="alert-banner" class="alert-banner hidden">
+    <div class="alert-content">
+      <span id="alert-icon">⚠️</span>
+      <span id="alert-message"></span>
+    </div>
+    <button class="alert-close" onclick="dismissAlert()">×</button>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1>🌤️ Weather Monitor</h1>
+      <div class="header-status">
+        <span id="connection-status" class="status-dot offline"></span>
+        <span id="last-update">Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Stats Summary -->
+    <section class="stats-summary">
+      <div class="stat-card">
+        <span class="stat-icon">📍</span>
+        <div class="stat-info">
+          <span class="stat-value" id="location-count">0</span>
+          <span class="stat-label">Locations</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🌡️</span>
+        <div class="stat-info">
+          <span class="stat-value" id="avg-temp">--</span>
+          <span class="stat-label">Avg Temp</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">💧</span>
+        <div class="stat-info">
+          <span class="stat-value" id="avg-humidity">--</span>
+          <span class="stat-label">Avg Humidity</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⏱️</span>
+        <div class="stat-info">
+          <span class="stat-value" id="refresh-time">5m</span>
+          <span class="stat-label">Auto Refresh</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weather Cards Grid -->
+    <section id="weather-grid" class="weather-grid">
+      <!-- Cards will be dynamically inserted here -->
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading weather data...</p>
+      </div>
+    </section>
+
+    <!-- Combined Chart -->
+    <section class="chart-section">
+      <h2>📊 Temperature Overview</h2>
+      <div class="chart-container">
+        <canvas id="temp-chart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>Built with ❤️ | Data from <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></p>
+  </footer>
+
+  <script src="js/websocketClient.js"></script>
+  <script src="js/chartManager.js"></script>
+  <script src="js/weatherCard.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
